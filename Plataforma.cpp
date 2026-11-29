@@ -39,6 +39,7 @@ namespace Tripulacao_Amaldicoada {
 				subindo(false),
 				espera(1.5f)
 			{
+				Ente::ID = 6;
 				danoso = false;
 
 				body.setSize(sf::Vector2f(1200.0f, 30.f));
@@ -68,6 +69,7 @@ namespace Tripulacao_Amaldicoada {
 				subindo(false),
 				espera(1.5f)
 			{
+				Ente::ID = 6;
 				danoso = false;
 
 				body.setSize(sf::Vector2f(static_cast<float>(largura),
@@ -178,8 +180,29 @@ namespace Tripulacao_Amaldicoada {
 					}
 				}
 			}
-			void Plataforma::salvar()
-			{}
+
+			void Plataforma::salvarDataBuffer(std::ostringstream& buffer) const
+			{
+				Entidade::salvarDataBuffer(buffer);
+				buffer << static_cast<int>(body.getSize().x) << ' '
+					   << static_cast<int>(body.getSize().y) << ' '
+					   << baseY << ' '
+					   << limiteY << ' '
+					   << caindo << ' '
+					   << subindo << ' ';
+			}
+
+			void Plataforma::carregarDataBuffer(std::istringstream& buffer)
+			{
+				Entidade::carregarDataBuffer(buffer);
+				int larg = 300;
+				buffer >> larg >> altura >> baseY >> limiteY >> caindo >> subindo;
+
+				body.setSize(sf::Vector2f(static_cast<float>(larg), static_cast<float>(altura)));
+				setPosicao(getX(), getY());
+				setNoChao(getY() <= baseY && !caindo && !subindo);
+				relogio.restart();
+			}
 		}
 	}
 }

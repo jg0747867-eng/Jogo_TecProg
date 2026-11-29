@@ -1,4 +1,5 @@
 #include "ListaEntidade.h"
+#include "Osso.h"
 
 namespace Tripulacao_Amaldicoada
 {
@@ -53,6 +54,18 @@ namespace Tripulacao_Amaldicoada
 
                 if (pEntidade != NULL && pEntidade->estaAtivo()) {
                     pEntidade->desenhar();
+                }
+            }
+        }
+        
+        void ListaEntidades::salvar()
+        {
+            for (int i = 0; i < (int)LEs.getTamanho(); i++)
+            {
+                Entidades::Entidade* pEntidade = LEs[i];
+                if (pEntidade != NULL && (pEntidade->estaAtivo() || dynamic_cast<Entidades::Osso*>(pEntidade) != NULL))
+                {
+                    pEntidade->salvar();
                 }
             }
         }

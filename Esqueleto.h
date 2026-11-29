@@ -33,7 +33,7 @@ namespace Tripulacao_Amaldicoada
 
                     void setOsso(Osso* pO) {pOsso = pO;}
                     void danificar(Jogador* pJogador);
-                    void salvar();
+                    void salvar() override {salvarEm("Esqueleto.txt");}
                     void executar();
                     void mover();
                     void pular() override;

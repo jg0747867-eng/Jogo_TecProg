@@ -2,7 +2,7 @@
 #define LISTA_ENTIDADE_H_
 #include "Lista.h"
 #include "Entidade.h"
-#include "iostream"
+#include <fstream>
 /* 
  * Ressalto novamente meu agradecimento aos colegas do PETECO,
  * Raphael Geraldine e Marco Vendramin, e também ao Burda, 
@@ -41,7 +41,7 @@ namespace Tripulacao_Amaldicoada
                 void percorrer();
                 void limpaLista();
                 void desenhar();
-                //void salvar(ostream* arquivo);
+                void salvar();
 
         };
 

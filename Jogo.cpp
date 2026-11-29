@@ -2,6 +2,7 @@
 #include "Jogo.h"
 #include "Jogador.h"
 #include "Ente.h"
+#include <fstream>
 #include <SFML/Graphics.hpp>
 
 namespace Tripulacao_Amaldicoada {
@@ -55,7 +56,7 @@ namespace Tripulacao_Amaldicoada {
         }
         else if (faseSelecionada == 2) {
 
-            pFase2 = new Fases::FaseSegunda(
+            pFase2 = new Fases::SalaoPrincipal(
                 quantidadeJogadores,
                 pJog1,
                 pJog2
@@ -84,13 +85,69 @@ namespace Tripulacao_Amaldicoada {
             delete pFase2;
             pFase2 = NULL;
 
-            pFase2 = new Fases::FaseSegunda(
+            pFase2 = new Fases::SalaoPrincipal(
                 quantidadeJogadores,
                 pJog1,
                 pJog2
             );
         }
 
+        pausado = false;
+    }
+
+    void Jogo::salvarPartida()
+    {
+        if (faseSelecionada == 1 && pFase1 != NULL)
+        {
+            pFase1->salvarJogo("salvarJogo.txt", faseSelecionada);
+        }
+        else if (faseSelecionada == 2 && pFase2 != NULL)
+        {
+            pFase2->salvarJogo("salvarJogo.txt", faseSelecionada);
+        }
+    }
+    
+    void Jogo::carregarPartida()
+    {
+        std::ifstream arquivo("salvarJogo.txt");
+        if (!arquivo.is_open())
+        {
+            pMenu->setSemSave(true);
+            return;
+        }
+
+        int faseSalva = 0;
+        int qtdJog = 1;
+        arquivo >> faseSalva >> qtdJog;
+        arquivo.close();
+
+        if (faseSalva != 1 && faseSalva != 2)
+        {
+            pMenu->setSemSave(true);
+            return;
+        }
+
+        terminarPartida();
+
+        faseSelecionada = faseSalva;
+        quantidadeJogadores = qtdJog;
+
+        pJog1 = new Entidades::Personagens::Jogador(0);
+        if (quantidadeJogadores == 2)
+            pJog2 = new Entidades::Personagens::Jogador(1);
+
+        if (faseSelecionada == 1)
+        {
+            pFase1 = new Fases::Mansao(quantidadeJogadores, pJog1, pJog2, false);
+            pFase1->carregarJogo("salvarJogo.txt");
+        }
+        else if (faseSelecionada == 2)
+        {
+            pFase2 = new Fases::SalaoPrincipal(quantidadeJogadores, pJog1, pJog2, false);
+            pFase2->carregarJogo("salvarJogo.txt");
+        }
+
+        jogando = true;
         pausado = false;
     }
 
@@ -104,7 +161,7 @@ namespace Tripulacao_Amaldicoada {
 
         faseSelecionada = 2;
 
-        pFase2 = new Fases::FaseSegunda(
+        pFase2 = new Fases::SalaoPrincipal(
             quantidadeJogadores,
             pJog1,
             pJog2
@@ -140,8 +197,13 @@ namespace Tripulacao_Amaldicoada {
             while (janela.pollEvent(evento))
             {
                 if (evento.type == sf::Event::Closed)
+                {
+                    if (jogando && pJog1 != NULL && pJog1->getPontos() > 0)
+                    {
+                        pMenu->registrarResultado(pJog1->getPontos());
+                    }
                     janela.close();
-
+                }
                 if (jogando &&
                     !pausado &&
                     evento.type == sf::Event::KeyPressed &&
@@ -165,17 +227,33 @@ namespace Tripulacao_Amaldicoada {
                     {
                         pausado = false;
                     }
+                    else if(resultado == Menu::SALVAR_PARTIDA)
+                    {
+                        salvarPartida();
+                    }
+                    else if (resultado == Menu::CONTINUAR_PARTIDA)
+                    {
+                        carregarPartida();
+                    }
                     else if (resultado == Menu::REINICIAR_FASE)
                     {
                         reiniciarFase();
                     }
                     else if (resultado == Menu::VOLTAR_MENU_PRINCIPAL)
                     {
+                        if (jogando && pJog1 != NULL && pJog1->getPontos() > 0)
+                        {
+                            pMenu->registrarResultado(pJog1->getPontos());
+                        }
                         terminarPartida();
                         pMenu->abrirMenuPrincipal();
                     }
                     else if (resultado == Menu::SAIR_DO_JOGO)
                     {
+                        if (jogando && pJog1 != NULL && pJog1->getPontos() > 0)
+                        {
+                            pMenu->registrarResultado(pJog1->getPontos());
+                        }
                         janela.close();
                     }
                 }

@@ -4,6 +4,7 @@
 
 #include "Menu.h"
 #include <string>
+#include <fstream>
 #include "Ente.h"
 
 namespace Tripulacao_Amaldicoada {
@@ -11,7 +12,8 @@ namespace Tripulacao_Amaldicoada {
             telaAtual(MENU_PRINCIPAL),
             faseSelecionada(1),
             quantidadeJogadores(1),
-            pontuacaoFinal(0)
+            pontuacaoFinal(0),
+            semSave(false)
         {
             fonte.loadFromFile("assets/fonte.ttf");
 
@@ -33,6 +35,7 @@ namespace Tripulacao_Amaldicoada {
                     1080.f / tamanho.y
                 );
             }
+            carregarRanking();
 
         }
 
@@ -177,38 +180,6 @@ namespace Tripulacao_Amaldicoada {
                     centroY + 180.f
                 );
             }
-            else if (telaAtual == MENU_PAUSA) {
-
-                titulo.setString("JOGO PAUSADO");
-
-                adicionarBotao(
-                    "CONTINUAR",
-                    CONTINUAR,
-                    centroX - 180.f,
-                    centroY - 80.f
-                );
-
-                adicionarBotao(
-                    "REINICIAR",
-                    REINICIAR,
-                    centroX - 180.f,
-                    centroY - 10.f
-                );
-
-                adicionarBotao(
-                    "MENU PRINCIPAL",
-                    VOLTAR_MENU,
-                    centroX - 180.f,
-                    centroY + 60.f
-                );
-
-                adicionarBotao(
-                    "SAIR",
-                    SAIR,
-                    centroX - 180.f,
-                    centroY + 130.f
-                );
-            }
             else if (telaAtual == MENU_PAUSA)
             {
                 titulo.setString("JOGO PAUSADO");
@@ -217,7 +188,7 @@ namespace Tripulacao_Amaldicoada {
                     "CONTINUAR",
                     CONTINUAR,
                     centroX - 180.f,
-                    centroY - 80.f
+                    centroY - 120.f
                 );
 
                 adicionarBotao(
@@ -231,14 +202,21 @@ namespace Tripulacao_Amaldicoada {
                     "MENU PRINCIPAL",
                     VOLTAR_MENU,
                     centroX - 180.f,
-                    centroY + 60.f
+                    centroY + 55.f
                 );
 
                 adicionarBotao(
                     "SAIR",
                     SAIR,
                     centroX - 180.f,
-                    centroY + 130.f
+                    centroY + 110.f
+                );
+
+                adicionarBotao(
+                    "SALVAR",
+                    SALVAR,
+                    centroX - 180.f,
+                    centroY - 60.f
                 );
             }
             else if (telaAtual == DIGITAR_NOME)
@@ -336,6 +314,13 @@ namespace Tripulacao_Amaldicoada {
 
                 janela.draw(resultado);
             }
+
+            if (semSave && telaAtual == MENU_PRINCIPAL)
+            {
+                sf::Text aviso("Nenhum jogo salvo encontrado!", fonte, 24);
+                aviso.setFillColor(sf::Color::Red);
+                aviso.setPosition(janela.getSize().x / 2.f - 170.f, janela.getSize().y / 2.f + 190.f);                    janela.draw(aviso);
+            }
         }
 
         Menu::Resultado Menu::tratarEventos(
@@ -376,6 +361,8 @@ namespace Tripulacao_Amaldicoada {
                     evento.mouseButton.y
                 )
             );
+
+            semSave = false;
 
             for (unsigned int i = 0; i < botoes.size(); i++) {
 
@@ -453,6 +440,9 @@ namespace Tripulacao_Amaldicoada {
                case CONFIRMAR_RESULTADO:
                    telaAtual = MENU_PRINCIPAL;
                    return VOLTAR_MENU_PRINCIPAL;
+                
+                case SALVAR:
+                    return SALVAR_PARTIDA;
                }
 
            }
@@ -469,18 +459,9 @@ namespace Tripulacao_Amaldicoada {
        {
            return quantidadeJogadores;
        }
+
        void Menu::desenharRanking(sf::RenderWindow& janela)
        {
-           
-           std::sort(
-               pontuacoes.begin(),
-               pontuacoes.end(),
-               [](const std::pair<std::string, int>& a,
-                   const std::pair<std::string, int>& b) {
-                       return a.second > b.second;
-               }
-           );
-
            sf::Text texto;
            texto.setFont(fonte);
            texto.setCharacterSize(30);
@@ -554,12 +535,67 @@ namespace Tripulacao_Amaldicoada {
 
        void Menu::registrarResultado(int pontos)
        {
-           nomeFinal = nomeJogador;
+           nomeFinal = nomeJogador.empty() ? "Pirata" : nomeJogador;
            pontuacaoFinal = pontos;
 
            pontuacoes.push_back(
                std::make_pair(nomeFinal, pontuacaoFinal)
            );
+
+           std::sort(
+               pontuacoes.begin(),
+               pontuacoes.end(),
+               [](const std::pair<std::string, int>& a,
+                  const std::pair<std::string, int>& b) {
+                   return a.second > b.second;
+               }
+           );
+
+           if (pontuacoes.size() > 5)
+           {
+               pontuacoes.resize(5);
+           }
+
+           salvarRanking();
+       }
+       
+       void Menu::salvarRanking()
+       {
+           std::ofstream arquivo("ranking.txt");
+           if (!arquivo.is_open())
+               return;
+
+           int limite = std::min(5, (int)pontuacoes.size());
+           for (int i = 0; i < limite; i++)
+           {
+               arquivo << pontuacoes[i].first << ' ' << pontuacoes[i].second << '\n';
+           }
+
+           arquivo.close();
+       }
+
+       void Menu::carregarRanking()
+       {
+           std::ifstream arquivo("ranking.txt");
+           if (!arquivo.is_open())
+               return;
+
+           pontuacoes.clear();
+
+           std::string linha;
+           while (std::getline(arquivo, linha))
+           {
+               size_t posEspaco = linha.rfind(' ');
+               if (posEspaco == std::string::npos)
+                   continue;
+
+               std::string nome = linha.substr(0, posEspaco);
+               int pontos = std::stoi(linha.substr(posEspaco + 1));
+
+               pontuacoes.push_back(std::make_pair(nome, pontos));
+           }
+
+           arquivo.close();
        }
 
        void Menu::abrirResultado()

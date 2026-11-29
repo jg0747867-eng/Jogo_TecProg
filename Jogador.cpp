@@ -20,6 +20,7 @@ namespace Tripulacao_Amaldicoada {
                 envenenado(false),
                 vermelho(false)
             {
+                Ente::ID = 1;
                 inicializa();
 
                 fontePontos.loadFromFile("assets/fonte.ttf");
@@ -146,10 +147,16 @@ namespace Tripulacao_Amaldicoada {
                 atualizarVeneno();
             }
 
-
-            void Jogador::salvar()
+            void Jogador::salvarDataBuffer(std::ostringstream& buffer) const
             {
+                Personagem::salvarDataBuffer(buffer);
+                buffer << id << ' ' << pontos << ' ' << direcao << ' ';
+            }
 
+            void Jogador::carregarDataBuffer(std::istringstream& buffer)
+            {
+                Personagem::carregarDataBuffer(buffer);
+                buffer >> id >> pontos >> direcao;
             }
 
 

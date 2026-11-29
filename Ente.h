@@ -11,7 +11,7 @@ namespace Tripulacao_Amaldicoada {
     class Ente
     {
     protected:
-        int id;
+        int ID;
         static Gerenciadores::GerenciadorGrafico* pGG;
         sf::Texture texturaEntidade;
         sf::RectangleShape body;
@@ -22,6 +22,10 @@ namespace Tripulacao_Amaldicoada {
 
         virtual void executar() = 0;
         void desenhar();
+        
+        virtual void salvarDataBuffer(std::ostringstream& buffer) const;
+        virtual void carregarDataBuffer(std::istringstream& buffer);
+
 
         static void setGG(Gerenciadores::GerenciadorGrafico* pG);
         bool carregarTextura(const char* caminho);

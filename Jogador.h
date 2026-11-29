@@ -54,7 +54,10 @@ namespace Tripulacao_Amaldicoada {
                 void executar();
                 void mover();
                 void inicializa();
-                void salvar();
+
+                virtual void salvarDataBuffer(std::ostringstream& buffer) const override;
+                virtual void carregarDataBuffer(std::istringstream& buffer) override;
+                void salvar() override {salvarEm("Jogador.txt");}
                 
                 void setLento(bool estado) { lento = estado; }
 

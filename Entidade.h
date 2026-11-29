@@ -2,6 +2,7 @@
 #define ENTIDADE_H_
 
 #include "Ente.h"
+#include <fstream>
 
 namespace Tripulacao_Amaldicoada {
     namespace Entidades
@@ -17,7 +18,7 @@ namespace Tripulacao_Amaldicoada {
 
             bool ativo;
             bool quedaLenta;
-            // ostream buffer (como a gente conversou n�o sei direito o que �)
+            void salvarEm(const char* nomeArquivo);
 
         public:
             Entidade();
@@ -32,6 +33,9 @@ namespace Tripulacao_Amaldicoada {
             virtual void aplicarGravidade();
             virtual void pular();
 
+            void salvarDataBuffer(std::ostringstream& buffer) const override;
+            void carregarDataBuffer(std::istringstream& buffer) override;
+
             int getVelocidadeY() const;
             void zerarVelocidadeY();
 
@@ -42,8 +46,6 @@ namespace Tripulacao_Amaldicoada {
             bool estaAtivo() const;
             void setQuedaLenta(bool lento);
 
-            //protected:
-                // void salvarDataBuffer();
         };
     }
 }

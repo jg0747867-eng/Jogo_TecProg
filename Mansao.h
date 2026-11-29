@@ -12,7 +12,7 @@ namespace Tripulacao_Amaldicoada {
 			const int maxObsMedio;
 		public:
 			Mansao(int quantidadeJogadores, Entidades::Personagens::Jogador* pJog1,
-					Entidades::Personagens::Jogador* pJog2);
+					Entidades::Personagens::Jogador* pJog2, bool novaFase = true);
 			~Mansao();
 
 			virtual bool jogadorVivo() const;

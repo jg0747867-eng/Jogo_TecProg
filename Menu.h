@@ -37,6 +37,7 @@ namespace Tripulacao_Amaldicoada {
             enum Acao {
                 NOVO_JOGO,
                 CONTINUAR,
+                SALVAR,
                 RANK,
                 SAIR,
                 FASE_1,
@@ -74,6 +75,7 @@ namespace Tripulacao_Amaldicoada {
             int faseSelecionada;
             int quantidadeJogadores;
             int pontuacaoFinal;
+            bool semSave;
 
             void criarBotoes(sf::RenderWindow& janela);
             void adicionarBotao(
@@ -90,6 +92,7 @@ namespace Tripulacao_Amaldicoada {
                 INICIAR_PARTIDA,
                 CONTINUAR_PARTIDA,
                 RETOMAR_PARTIDA,
+                SALVAR_PARTIDA,
                 REINICIAR_FASE,
                 VOLTAR_MENU_PRINCIPAL,
                 SAIR_DO_JOGO
@@ -111,6 +114,7 @@ namespace Tripulacao_Amaldicoada {
 
             void desenhar(sf::RenderWindow& janela);
 
+            void setSemSave(bool estado) { semSave = estado;}
             int getFaseSelecionada() const;
             int getQuantidadeJogadores() const;
             void desenharRanking(sf::RenderWindow& janela);
@@ -121,6 +125,9 @@ namespace Tripulacao_Amaldicoada {
 
             void registrarResultado(int pontos);
             void abrirResultado();
+
+            void carregarRanking();
+            void salvarRanking();
         };
 }
 

@@ -17,7 +17,8 @@ namespace Tripulacao_Amaldicoada {
 
                 ~Personagem();
 
-                // void salvarDataBuffer();
+                virtual void salvarDataBuffer(std::ostringstream& buffer) const override;
+                virtual void carregarDataBuffer(std::istringstream& buffer) override;
 
                 virtual void executar() = 0;
                 virtual void salvar() = 0;

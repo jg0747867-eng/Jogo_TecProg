@@ -11,11 +11,17 @@ namespace Tripulacao_Amaldicoada {
                 num_vidas = 0;
             }
 
-            /*
-            void Personagem::salvarDataBuffer()
+            void Personagem::salvarDataBuffer(std::ostringstream& buffer) const
             {
+                Entidade::salvarDataBuffer(buffer);
+                buffer << num_vidas << ' ';
             }
-            */
+
+            void Personagem::carregarDataBuffer(std::istringstream& buffer)
+            {
+                Entidade::carregarDataBuffer(buffer);
+                buffer >> num_vidas;
+            }
         }
     }
 }

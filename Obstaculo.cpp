@@ -7,6 +7,3 @@ Obstaculo::Obstaculo(): Entidade(), danoso(true){}
 
 Obstaculo::~Obstaculo(){}
 
-/*
-void Obstaculo::salvarDataBuffer();
-*/

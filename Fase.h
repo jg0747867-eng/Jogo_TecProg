@@ -43,6 +43,8 @@ namespace Tripulacao_Amaldicoada {
 				bool acabou() const;
 				void concluirFase();
 				bool todosInimigosMorreram() const;
+				void salvarJogo(const std::string& caminho, int numeroFase);
+				void carregarJogo(const std::string& caminho);
 
 			protected:
 				void criarFantasmas();

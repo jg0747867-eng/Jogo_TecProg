@@ -34,8 +34,9 @@ namespace Tripulacao_Amaldicoada {
 				void obstaculizar(Tripulacao_Amaldicoada::Entidades::Personagens::Jogador* pJogador);
 
 				virtual void seguraPlat();
-
-				virtual void salvar();
+				void salvar() override {salvarEm("Plataforma.txt");}
+				void salvarDataBuffer(std::ostringstream& buffer) const override;
+				void carregarDataBuffer(std::istringstream& buffer) override;
 			};
 		}
 	}

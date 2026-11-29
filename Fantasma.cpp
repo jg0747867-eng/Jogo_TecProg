@@ -25,6 +25,7 @@ namespace Tripulacao_Amaldicoada {
 
             void Fantasma::inicializa()
             {
+                Ente::ID = 2;
                 num_vidas = 1;
                 vel = sf::Vector2f(VELOCIDADE_INIMIGOFACIL_X,  VELOCIDADE_INIMIGOFACIL_Y);
 

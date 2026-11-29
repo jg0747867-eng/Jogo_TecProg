@@ -9,13 +9,17 @@ namespace Tripulacao_Amaldicoada{
 	namespace Fases {
 		Mansao::Mansao(int quantidadeJogadores, 
 			Entidades::Personagens::Jogador* pJog1,
-			Entidades::Personagens::Jogador* pJog2):
+			Entidades::Personagens::Jogador* pJog2, 
+			bool novaFase):
 			Fase(quantidadeJogadores, pJog1, pJog2),
 			maxInimMedio(3),
 			maxObsMedio(5)
 		{
 			carregaFundo("assets/cenario1.png");
-			criarCenario();
+			if(novaFase)
+			{
+				criarCenario();
+			}
 		}
 		Mansao::~Mansao() {}
 

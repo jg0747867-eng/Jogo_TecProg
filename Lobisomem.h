@@ -29,7 +29,9 @@ namespace Tripulacao_Amaldicoada
                     bool ehVoador() const {return false;}
 
                     void danificar(Jogador* pJogador);
-                    void salvar();
+                    void salvar() override;
+                    void salvarDataBuffer(std::ostringstream& buffer) const override;
+                    void carregarDataBuffer(std::istringstream& buffer) override;
                     void executar();
                     void mover();
                     void pular() override;

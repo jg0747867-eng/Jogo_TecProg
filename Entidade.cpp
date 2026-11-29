@@ -1,4 +1,6 @@
 #include "Entidade.h"
+#include <iomanip>
+#include <limits>
 
 namespace Tripulacao_Amaldicoada {
     namespace Entidades {
@@ -8,7 +10,7 @@ namespace Tripulacao_Amaldicoada {
             velocidadeY(0),
             noChao(false),
             quedaLenta(false),
-            ativo(true) {}// nao sei se a gente inicia o x e o y em 0, qualquer coisa alteramos depois
+            ativo(true) {}
 
         Entidade::~Entidade() {}
 
@@ -65,9 +67,22 @@ namespace Tripulacao_Amaldicoada {
         bool Entidade::estaAtivo() const {
             return ativo;
         }
-        /*
-        void Entidade::salvarDataBuffer();
-        */
+
+        void Entidade::salvarDataBuffer(std::ostringstream& buffer) const
+        {
+            Ente::salvarDataBuffer(buffer);          // sobe a cadeia
+            buffer << x << ' ' << y << ' ' << velocidadeY << ' '
+                << noChao << ' ' << quedaLenta << ' ' << ativo << ' ';
+        }
+
+        void Entidade::carregarDataBuffer(std::istringstream& buffer)
+        {
+            Ente::carregarDataBuffer(buffer);
+            int novoX, novoY;
+            buffer >> novoX >> novoY >> velocidadeY >> noChao >> quedaLenta >> ativo;
+            setPosicao(novoX, novoY);                // atualiza o body também!
+        }
+
         void Entidade::pular()
         {
             if (noChao)
@@ -80,6 +95,15 @@ namespace Tripulacao_Amaldicoada {
         void Entidade::setQuedaLenta(bool lento)
         {
             quedaLenta = lento;
+        }
+
+        void Entidade::salvarEm(const char* nomeArquivo)
+        {
+            std::ofstream arquivo(nomeArquivo, std::ios::app);
+            std::ostringstream buffer;
+            buffer << std::setprecision(std::numeric_limits<float>::max_digits10);
+            salvarDataBuffer(buffer);                           
+            arquivo << buffer.str() << '\n';
         }
 
     }

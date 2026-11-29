@@ -73,10 +73,6 @@ namespace Tripulacao_Amaldicoada {
                 danoso = (rand() % 100 == 0);
             }
 
-            void Teia::salvar()
-            {
-            }
-
             void Teia::obstaculizar(Tripulacao_Amaldicoada::Entidades::Personagens::Jogador* pJogador)
             {
                 if (pJogador != NULL)

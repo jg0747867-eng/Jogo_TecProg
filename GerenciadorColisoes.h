@@ -54,7 +54,7 @@ namespace Tripulacao_Amaldicoada {
 			void incluirInimigo(Entidades::Personagens::Inimigo* pI);
 			void incluirObstaculo(Entidades::Obstaculos::Obstaculo* pO);
 			void incluirProjetil(Entidades::Osso* pO);
-
+			void limparDinamicos();
 			void executar();
 		};
 	}

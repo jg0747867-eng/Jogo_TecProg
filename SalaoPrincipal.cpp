@@ -1,5 +1,5 @@
 #include "Jogador.h"
-#include "FaseSegunda.h"
+#include "SalaoPrincipal.h"
 #include "Espinho.h"
 #include "Osso.h"
 
@@ -10,35 +10,39 @@
 namespace Tripulacao_Amaldicoada {
     namespace Fases {
 
-        FaseSegunda::FaseSegunda(
+        SalaoPrincipal::SalaoPrincipal(
             int quantidadeJogadores,
             Entidades::Personagens::Jogador* pJog1,
-            Entidades::Personagens::Jogador* pJog2
+            Entidades::Personagens::Jogador* pJog2,
+            bool novaFase
         ) :
             Fase(quantidadeJogadores, pJog1, pJog2),
             maxEspinhos(5), maxEsqueletos(5)
         {
             carregaFundo("assets/cenario2.jpeg");
-            criarCenario();
+            if(novaFase)
+            {
+                criarCenario();
+            }
         }
 
-        FaseSegunda::~FaseSegunda()
+        SalaoPrincipal::~SalaoPrincipal()
         {
         }
 
-        void FaseSegunda::criarInimigos()
+        void SalaoPrincipal::criarInimigos()
         {
             criarFantasmas();
             criarEsqueletos();
         }
 
-        void FaseSegunda::criarObstaculos()
+        void SalaoPrincipal::criarObstaculos()
         {
             criarEspinhos();
             criarPlataformas();
         }
 
-        void FaseSegunda::carregaFundo(const std::string& caminho)
+        void SalaoPrincipal::carregaFundo(const std::string& caminho)
         {
             if (!texturaFundo.loadFromFile(caminho))
             {
@@ -58,7 +62,7 @@ namespace Tripulacao_Amaldicoada {
             );
         }
 
-        void FaseSegunda::criarEspinhos()
+        void SalaoPrincipal::criarEspinhos()
         {
             int quantidade = gerarQuantidadeAleatoria(maxEspinhos);
 
@@ -92,7 +96,7 @@ namespace Tripulacao_Amaldicoada {
         }
 
 
-        void FaseSegunda::criarProjeteis(Entidades::Personagens::Esqueleto* pEsqueleto)
+        void SalaoPrincipal::criarProjeteis(Entidades::Personagens::Esqueleto* pEsqueleto)
         {
             if (pEsqueleto == NULL)
             {
@@ -111,7 +115,7 @@ namespace Tripulacao_Amaldicoada {
 
         }
 
-        void FaseSegunda::criarEsqueletos()
+        void SalaoPrincipal::criarEsqueletos()
         {
             int quantidade = gerarQuantidadeAleatoria(maxEsqueletos);
 
@@ -146,7 +150,7 @@ namespace Tripulacao_Amaldicoada {
             }
         }
 
-        bool FaseSegunda::jogadorVivo() const
+        bool SalaoPrincipal::jogadorVivo() const
         {
             return (pJog1 != NULL && pJog1->estaAtivo()) ||
                 (pJog2 != NULL && pJog2->estaAtivo());

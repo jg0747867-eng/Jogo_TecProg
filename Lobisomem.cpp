@@ -6,23 +6,23 @@
 
 namespace
 {
-    struct TexturaLobo
+    struct TexturaLobisomem
     {
         sf::Texture textura;
         bool carregada;
 
-        TexturaLobo()
+        TexturaLobisomem()
         {
-            carregada = textura.loadFromFile("assets/lobo.png");
+            carregada = textura.loadFromFile("assets/lobisomem.png");
 
             if (!carregada)
-                std::cout << "Erro ao carregar assets/lobo.png" << std::endl;
+                std::cout << "Erro ao carregar assets/lobisomem.png" << std::endl;
         }
     };
 
-    TexturaLobo& obterTexturaLobo()
+    TexturaLobisomem& obterTexturaLobo()
     {
-        static TexturaLobo recurso;
+        static TexturaLobisomem recurso;
         return recurso;
     }
 }
@@ -46,7 +46,7 @@ namespace Tripulacao_Amaldicoada
                 body.setFillColor(sf::Color::White);
                 inicializa();
 
-                TexturaLobo& carregar = obterTexturaLobo();
+                TexturaLobisomem& carregar = obterTexturaLobo();
 
                 if (carregar.carregada)
                 {
@@ -140,7 +140,19 @@ namespace Tripulacao_Amaldicoada
 
             void Lobisomem::salvar()
             {
+                salvarEm("Lobisomem.txt");
+            }
 
+            void Lobisomem::salvarDataBuffer(std::ostringstream& buffer) const
+            {
+                Inimigo::salvarDataBuffer(buffer);
+                buffer << direcaoPatrulha << ' ' << intervaloPulo << ' ';
+            }
+
+            void Lobisomem::carregarDataBuffer(std::istringstream& buffer)
+            {
+                Inimigo::carregarDataBuffer(buffer);
+                buffer >> direcaoPatrulha >> intervaloPulo;
             }
 
             void Lobisomem::danificar(Jogador* pJogador)

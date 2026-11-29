@@ -37,6 +37,7 @@ namespace Tripulacao_Amaldicoada
                     pOsso(pO), lancarProjetil(), relogioPulo(), 
                     intervaloPulo(2.0f), pulando(false)
             {
+                Ente::ID = 4;
                 num_vidas = 3;
                 body.setFillColor(sf::Color::White);
                 inicializa();

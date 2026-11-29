@@ -377,6 +377,13 @@ namespace Tripulacao_Amaldicoada {
 			}
 
 		}
+		
+		void GerenciadorColisoes::limparDinamicos()
+		{
+			LJs.clear();
+			LIs.clear();
+			LPs.clear();
+		}
 
 	}
 }

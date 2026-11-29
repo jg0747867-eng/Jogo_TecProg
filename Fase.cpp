@@ -3,9 +3,18 @@
 #include "GerenciadorColisoes.h"
 #include "Plataforma.h"
 #include "Jogador.h"
+#include "Lobisomem.h"
+#include "Espinho.h"
+#include "Esqueleto.h"
+#include "Osso.h"
+#include "Teia.h"
 #include "Fantasma.h"
 #include "GerenciadorGrafico.h"
 #include <iostream>
+#include <sstream>
+#include <vector>
+#include <cstdio>
+#include <fstream>
 
 namespace Tripulacao_Amaldicoada {
 	namespace Fases {
@@ -191,5 +200,133 @@ namespace Tripulacao_Amaldicoada {
 
 			return true;
 		}
+
+		void Fase::salvarJogo(const std::string& arquivoPrincipal, int numeroFase)
+		{
+			const char* arquivos[] = { "Jogador.txt", "Fantasma.txt", "Esqueleto.txt",
+									"Osso.txt", "Plataforma.txt", "Espinho.txt", "Lobisomem.txt",
+										"Teia.txt" };
+			
+			const int qtdArquivo = sizeof(arquivos) / sizeof(arquivos[0]);
+
+			for (int i = 0; i < qtdArquivo; i++)
+				std::remove(arquivos[i]);
+
+			std::ofstream principal(arquivoPrincipal.c_str());
+			principal << numeroFase << ' ' << quantidadeJogadores << '\n';
+			principal << faseConcluida << ' ' << inimigosVivos << '\n';
+			principal.close();
+
+			for (int i = 0; i < (int)listaEnts.getTamanho(); i++)
+				listaEnts[i]->salvar();
+		}
+
+		static std::vector<std::string> lerLinhas(const char* nomeArquivo)
+		{
+			std::vector<std::string> linhas;
+			std::ifstream arquivo(nomeArquivo);
+			std::string linha;
+			while (std::getline(arquivo, linha))
+				if (!linha.empty()) linhas.push_back(linha);
+			return linhas;
+		}
+
+		void Fase::carregarJogo(const std::string& arquivoPrincipal)
+		{
+			std::ifstream principal(arquivoPrincipal.c_str());
+			int numeroFase, qtd;
+			principal >> numeroFase >> qtd >> faseConcluida >> inimigosVivos;
+
+			std::vector<std::string> linhas;
+
+			Entidades::Personagens::Jogador* jogadores[2] = { pJog1, pJog2 };
+			linhas = lerLinhas("Jogador.txt");
+			for (unsigned i = 0; i < linhas.size() && i < 2; i++)
+			{
+				if (jogadores[i] == NULL) continue;
+				std::istringstream buffer(linhas[i]);
+				jogadores[i]->carregarDataBuffer(buffer);
+				listaEnts.incluir(jogadores[i]);
+				if (pGC) pGC->incluirJogador(jogadores[i]);
+			}
+
+			linhas = lerLinhas("Plataforma.txt");
+			for (unsigned i = 0; i < linhas.size(); i++)
+			{
+				Entidades::Obstaculos::Plataforma* p =
+					new Entidades::Obstaculos::Plataforma(0, 0, 100, 35);   // o load sobrescreve
+				std::istringstream buffer(linhas[i]);
+				p->carregarDataBuffer(buffer);
+				listaEnts.incluir(p);
+				if (pGC) pGC->incluirObstaculo(p);
+			}
+			linhas = lerLinhas("Teia.txt");
+			for (unsigned i = 0; i < linhas.size(); i++)
+			{
+				Entidades::Obstaculos::Teia* p = new Entidades::Obstaculos::Teia();
+				std::istringstream buffer(linhas[i]);
+				p->carregarDataBuffer(buffer);
+				listaEnts.incluir(p);
+				if (pGC) pGC->incluirObstaculo(p);
+			}
+
+			linhas = lerLinhas("Espinho.txt");
+			for (unsigned i = 0; i < linhas.size(); i++)
+			{
+				Entidades::Obstaculos::Espinho* p = new Entidades::Obstaculos::Espinho();
+				std::istringstream buffer(linhas[i]);
+				p->carregarDataBuffer(buffer);
+				listaEnts.incluir(p);
+				if (pGC) pGC->incluirObstaculo(p);
+			}
+
+			linhas = lerLinhas("Fantasma.txt");
+			for (unsigned i = 0; i < linhas.size(); i++)
+			{
+				Entidades::Personagens::Fantasma* p = new Entidades::Personagens::Fantasma(pJog1);
+				std::istringstream buffer(linhas[i]);
+				p->carregarDataBuffer(buffer);
+				listaEnts.incluir(p);
+				if (pGC) pGC->incluirInimigo(p);
+			}
+
+			linhas = lerLinhas("Lobisomem.txt");
+			for (unsigned i = 0; i < linhas.size(); i++)
+			{
+				Entidades::Personagens::Lobisomem* p = new Entidades::Personagens::Lobisomem(pJog1);
+				std::istringstream buffer(linhas[i]);
+				p->carregarDataBuffer(buffer);
+				listaEnts.incluir(p);
+				if (pGC) pGC->incluirInimigo(p);
+			}
+
+			std::vector<Entidades::Personagens::Esqueleto*> esqueletos;
+			std::vector<Entidades::Osso*> ossos;
+
+			linhas = lerLinhas("Esqueleto.txt");
+			for (unsigned i = 0; i < linhas.size(); i++)
+			{
+				Entidades::Personagens::Esqueleto* p = new Entidades::Personagens::Esqueleto(pJog1);
+				std::istringstream buffer(linhas[i]);
+				p->carregarDataBuffer(buffer);
+				listaEnts.incluir(p);
+				if (pGC) pGC->incluirInimigo(p);
+				esqueletos.push_back(p);
+			}
+
+			linhas = lerLinhas("Osso.txt");
+			for (unsigned i = 0; i < linhas.size(); i++)
+			{
+				Entidades::Osso* p = new Entidades::Osso(3);
+				std::istringstream buffer(linhas[i]);
+				p->carregarDataBuffer(buffer);
+				listaEnts.incluir(p);
+				if (pGC) pGC->incluirProjetil(p);
+				ossos.push_back(p);
+			}
+			for (unsigned i = 0; i < esqueletos.size() && i < ossos.size(); i++)
+				esqueletos[i]->setOsso(ossos[i]);
+		}
+		
 	}
 }

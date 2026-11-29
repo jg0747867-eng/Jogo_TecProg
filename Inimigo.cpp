@@ -17,9 +17,18 @@ namespace Tripulacao_Amaldicoada {
 
 			}
 
-			/*
-			void Inimigo::salvarDataBuffer();
-			*/
+			void Inimigo::salvarDataBuffer(std::ostringstream& buffer) const
+			{
+				Personagem::salvarDataBuffer(buffer);
+				buffer << nivel_maldade << ' ' << vel.x << ' ' << vel.y << ' ';
+			}
+
+			void Inimigo::carregarDataBuffer(std::istringstream& buffer)
+			{
+				Personagem::carregarDataBuffer(buffer);
+				buffer >> nivel_maldade >> vel.x >> vel.y;
+			}
+
 
 			bool Inimigo::receberDano(int dano)
 			{

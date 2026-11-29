@@ -23,7 +23,7 @@ namespace Tripulacao_Amaldicoada {
                 ~Espinho();
 
                 void salvarDataBuffer();
-                void salvar();
+                void salvar() override {salvarEm("Espinho.txt");}
                 void executar();
 
                 void obstaculizar(Tripulacao_Amaldicoada::Entidades::Personagens::Jogador* pJogador);

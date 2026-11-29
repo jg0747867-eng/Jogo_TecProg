@@ -31,7 +31,7 @@ namespace Tripulacao_Amaldicoada {
 
 
                     void danificar(Jogador* pJogador);
-                    void salvar();
+                    void salvar() override {salvarEm("Fantasma.txt");}
                     void executar();
                     void mover();
                     void persegueJogador(sf::Vector2f posJogador, sf::Vector2f posInimigo);

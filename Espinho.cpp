@@ -41,6 +41,7 @@ namespace Tripulacao_Amaldicoada {
                 baseY(0),
                 chanceVeneno(25.0f)
             {
+                Ente::ID = 7;
                 danoso = true;
 
                 body.setSize(sf::Vector2f(90.0f, 80.0f));

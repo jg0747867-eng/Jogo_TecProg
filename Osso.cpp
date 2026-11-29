@@ -6,6 +6,31 @@
 #define GRAVIDADE 0.45f
 #define PI 3.14159265f
 
+
+namespace
+{
+    struct TexturaOsso
+    {
+        sf::Texture textura;
+        bool carregada;
+
+        TexturaOsso()
+        {
+            carregada = textura.loadFromFile("/home/carlos/testes/Jogo_TecProg/assets/osso.png");
+
+            if (!carregada)
+                std::cout << "Erro ao carregar assets/osso.png" << std::endl;
+        }
+    };
+
+    TexturaOsso& obterTexturaOsso()
+    {
+        static TexturaOsso recurso;
+        return recurso;
+    }
+}
+
+
 namespace Tripulacao_Amaldicoada
 {
     namespace Entidades
@@ -19,6 +44,7 @@ namespace Tripulacao_Amaldicoada
             gravidade(GRAVIDADE),
             dano(dano)
         {
+            Ente::ID = 5;
             inicializa();
             desativar();
         }
@@ -32,9 +58,18 @@ namespace Tripulacao_Amaldicoada
         {
             body.setSize(sf::Vector2f(36.0f, 14.0f));
             body.setFillColor(sf::Color::White);
-            // carregarTextura();
+            
+            TexturaOsso& carregar = obterTexturaOsso();
+            if (carregar.carregada)
+            {
+                body.setTexture(&carregar.textura);
+                body.setTextureRect(sf::IntRect(
+                    0, 0,
+                    carregar.textura.getSize().x,
+                    carregar.textura.getSize().y
+                ));
+            }
         }
-
         void Osso::calcularTrajetoria(float alvoX, float alvoY, float v0)
         {
             float deltaX = alvoX - posX;
@@ -117,11 +152,24 @@ namespace Tripulacao_Amaldicoada
             }
         }
 
-        void Osso::salvar()
+        void Osso::salvarDataBuffer(std::ostringstream& buffer) const
         {
-
+            Entidade::salvarDataBuffer(buffer);
+            buffer << posX << ' ' << posY << ' '
+                   << velX << ' ' << velY << ' '
+                   << dano << ' ';
         }
 
+        void Osso::carregarDataBuffer(std::istringstream& buffer)
+        {
+            Entidade::carregarDataBuffer(buffer);
+            buffer >> posX >> posY >> velX >> velY >> dano;
 
+            if (estaAtivo())
+            {
+                float anguloGraus = std::atan2(velY, velX) * (180.0f / PI);
+                body.setRotation(anguloGraus);
+            }
+        }
     }
 }

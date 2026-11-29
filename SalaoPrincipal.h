@@ -8,18 +8,18 @@ class Jogador;
 namespace Tripulacao_Amaldicoada {
     namespace Fases {
 
-        class FaseSegunda : public Fase
+        class SalaoPrincipal : public Fase
         {
         private:
             const int maxEspinhos;
             const int maxEsqueletos;
 
         public:
-            FaseSegunda(int quantidadeJogadores, Entidades::Personagens::Jogador* pJog1,
-                Entidades::Personagens::Jogador* pJog2
+            SalaoPrincipal(int quantidadeJogadores, Entidades::Personagens::Jogador* pJog1,
+                Entidades::Personagens::Jogador* pJog2, bool novaFase = true
             );
 
-            ~FaseSegunda();
+            ~SalaoPrincipal();
 
             virtual bool jogadorVivo() const;
 

@@ -28,6 +28,19 @@ namespace Tripulacao_Amaldicoada {
     {
         return body;
     }
+    
+    void Ente::salvarDataBuffer(std::ostringstream& buffer) const
+    {
+        buffer << ID << ' '
+            << body.getSize().x << ' ' << body.getSize().y << ' ';
+    }
+
+    void Ente::carregarDataBuffer(std::istringstream& buffer)
+    {
+        float larg, alt;
+        buffer >> ID >> larg >> alt;
+        body.setSize(sf::Vector2f(larg, alt));
+    }
    
     bool Ente::carregarTextura(const char* caminho)
     {

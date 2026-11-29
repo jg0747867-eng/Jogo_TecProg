@@ -34,8 +34,10 @@ namespace Tripulacao_Amaldicoada
                 void mover();
                 void disparar(float origemX, float origemY, float alvoX, float alvoY);
                 void executar();
-                void salvar();
+                void salvar() override {salvarEm("Osso.txt");}
                 void danificar(Personagens::Jogador* pJogador);
+                virtual void salvarDataBuffer(std::ostringstream& buffer) const override;
+                virtual void carregarDataBuffer(std::istringstream& buffer) override;
         };
     }
 }

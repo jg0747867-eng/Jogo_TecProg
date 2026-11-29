@@ -16,7 +16,7 @@ namespace Tripulacao_Amaldicoada {
         Entidades::Personagens::Jogador* pJog2;
 
         Fases::Mansao* pFase1;
-        Fases::FaseSegunda* pFase2;
+        Fases::SalaoPrincipal* pFase2;
 
         Menu* pMenu;
 
@@ -30,6 +30,8 @@ namespace Tripulacao_Amaldicoada {
         void terminarPartida();
         void reiniciarFase();
         void avancarFase();
+        void salvarPartida();
+        void carregarPartida();
 
     public:
         Jogo();

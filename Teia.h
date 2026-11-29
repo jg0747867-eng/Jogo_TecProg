@@ -23,7 +23,8 @@ namespace Tripulacao_Amaldicoada {
 				~Teia();
 
 				void executar();
-				void salvar();
+
+				void salvar() override {salvarEm("Teia.txt");}
 				bool getCausarDano() const {return causarDano;}
 
 				void obstaculizar(Tripulacao_Amaldicoada::Entidades::Personagens::Jogador* pJogador);
