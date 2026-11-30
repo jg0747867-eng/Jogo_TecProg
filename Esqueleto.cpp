@@ -65,6 +65,8 @@ namespace Tripulacao_Amaldicoada
             {
                 vel = sf::Vector2f(VELOCIDADE_ESQUELETO_X, 0.0f);
                 nivel_maldade = 3;
+                body.setFillColor(sf::Color::White);
+                body.setScale(sf::Vector2f(1.5f, 1.5f));
             }
 
             void Esqueleto::pular()

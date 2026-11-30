@@ -64,7 +64,7 @@ namespace Tripulacao_Amaldicoada {
                     num_vidas = 200;
                     pontos = 0;
 
-                    body.setSize(sf::Vector2f(140.0f, 140.0f));
+                    body.setSize(sf::Vector2f(90.0f, 90.0f));
                     body.setFillColor(sf::Color::White);
 
                     if (id == 1)
@@ -78,7 +78,7 @@ namespace Tripulacao_Amaldicoada {
                     {
                         if (!carregarTextura("assets/jogador1.png"))
                         {
-                            throw std::runtime_error("Erro ao carregar a textura do lobisomem!");
+                            throw std::runtime_error("Erro ao carregar a textura do pirata!");
                         }
                     }
                 }

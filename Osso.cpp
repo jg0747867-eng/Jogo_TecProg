@@ -61,7 +61,7 @@ namespace Tripulacao_Amaldicoada
 
         void Osso::inicializa()
         {
-            body.setSize(sf::Vector2f(50.0f, 30.0f));
+            body.setSize(sf::Vector2f(65.0f, 40.0f));
             body.setFillColor(sf::Color::White);
             
             TexturaOsso& carregar = obterTexturaOsso();
