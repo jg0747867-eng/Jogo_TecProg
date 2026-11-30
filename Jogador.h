@@ -43,8 +43,6 @@ namespace Tripulacao_Amaldicoada {
 
                 int getPontos() const {return pontos;}
 
-                // void colidir (Inimigo* pIn);
-
                 void operator--();
                 
                 void operator++(int nivel_maldade);
