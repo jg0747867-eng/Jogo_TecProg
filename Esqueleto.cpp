@@ -111,11 +111,6 @@ namespace Tripulacao_Amaldicoada
                 aplicarGravidade();
             }
 
-            void Esqueleto::salvar()
-            {
-
-            }
-
             void Esqueleto::danificar(Jogador* pJogador)
             {
                 if (pJogador == NULL || !pJogador->estaAtivo() || pOsso == NULL)

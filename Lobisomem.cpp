@@ -1,6 +1,11 @@
 #include "Lobisomem.h"
 #include "Jogador.h"
 
+#include <sstream>
+#include <iostream>
+#include <stdexcept>
+#include <string>
+
 #define VELOCIDADE_LOBISOMEM_X 2.0f
 
 

@@ -1,6 +1,11 @@
 #include "Jogador.h"
 #include "Obstaculo.h"
 
+#include <sstream>
+#include <iostream>
+#include <stdexcept>
+#include <string>
+
 #define TEMPO_INVULNERAVEL 1.5f
 
 using namespace Tripulacao_Amaldicoada;
@@ -59,12 +64,22 @@ namespace Tripulacao_Amaldicoada {
                     num_vidas = 200;
                     pontos = 0;
 
-                    body.setSize(sf::Vector2f(100.0f, 100.0f));
+                    body.setSize(sf::Vector2f(140.0f, 140.0f));
                     body.setFillColor(sf::Color::White);
 
-                    if (!carregarTextura("assets/jogador1.png"))
+                    if (id == 1)
                     {
-                        throw std::runtime_error("Erro ao carregar a textura do jogador!");
+                        if (!carregarTextura("assets/jogador2.png"))
+                        {
+                            throw std::runtime_error("Erro ao carregar a textura do pirata!");
+                        }
+                    }
+                    else
+                    {
+                        if (!carregarTextura("assets/jogador1.png"))
+                        {
+                            throw std::runtime_error("Erro ao carregar a textura do lobisomem!");
+                        }
                     }
                 }
                 catch (const std::runtime_error& erro)

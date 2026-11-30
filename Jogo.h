@@ -4,7 +4,7 @@
 
 #include "GerenciadorGrafico.h"
 #include "Mansao.h"
-#include "FaseSegunda.h"
+#include "SalaoPrincipal.h"
 #include "Menu.h"
 
 namespace Tripulacao_Amaldicoada {

@@ -76,10 +76,6 @@ namespace Tripulacao_Amaldicoada {
                 aplicarEmpuxo();
             }
 
-            void Espinho::salvar()
-            {
-            }
-
             void Espinho::obstaculizar(Tripulacao_Amaldicoada::Entidades::Personagens::Jogador* pJogador)
             {
                 if (pJogador == NULL || !danoso)

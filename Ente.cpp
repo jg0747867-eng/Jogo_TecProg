@@ -1,10 +1,14 @@
 #include "Ente.h"
 #include "GerenciadorGrafico.h"
+#include <sstream>
+#include <iostream>
+#include <stdexcept>
+#include <string>
 namespace Tripulacao_Amaldicoada {
 
     Gerenciadores::GerenciadorGrafico* Ente::pGG = NULL;
 
-    Ente::Ente() : id(0), body(sf::Vector2f(100.f, 100.f))
+    Ente::Ente() : ID(0), body(sf::Vector2f(100.f, 100.f))
     {
     }
 

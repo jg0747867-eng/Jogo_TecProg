@@ -113,10 +113,6 @@ namespace Tripulacao_Amaldicoada {
                     movimentoAleatorio();
                 }
             }
-            void Fantasma::salvar()
-            {
-
-            }
 
             void Fantasma::danificar(Jogador* pJogador)
             {

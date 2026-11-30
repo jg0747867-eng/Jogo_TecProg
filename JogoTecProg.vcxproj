@@ -151,7 +151,6 @@
     <ClCompile Include="Entidade.cpp" />
     <ClCompile Include="Esqueleto.cpp" />
     <ClCompile Include="Fase.cpp" />
-    <ClCompile Include="FaseSegunda.cpp" />
     <ClCompile Include="GerenciadorColisoes.cpp" />
     <ClCompile Include="GerenciadorGrafico.cpp" />
     <ClCompile Include="Inimigo.cpp" />
@@ -168,6 +167,7 @@
     <ClCompile Include="Osso.cpp" />
     <ClCompile Include="Personagem.cpp" />
     <ClCompile Include="Plataforma.cpp" />
+    <ClCompile Include="SalaoPrincipal.cpp" />
     <ClCompile Include="Teia.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -175,7 +175,6 @@
     <ClInclude Include="Entidade.h" />
     <ClInclude Include="Esqueleto.h" />
     <ClInclude Include="Fase.h" />
-    <ClInclude Include="FaseSegunda.h" />
     <ClInclude Include="GerenciadorColisoes.h" />
     <ClInclude Include="GerenciadorGrafico.h" />
     <ClInclude Include="Inimigo.h" />
@@ -192,6 +191,7 @@
     <ClInclude Include="Osso.h" />
     <ClInclude Include="Personagem.h" />
     <ClInclude Include="Plataforma.h" />
+    <ClInclude Include="SalaoPrincipal.h" />
     <ClInclude Include="Teia.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

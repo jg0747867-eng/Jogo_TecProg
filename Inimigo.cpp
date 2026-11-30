@@ -1,5 +1,10 @@
 #include "Inimigo.h"
 
+#include <sstream>
+#include <iostream>
+#include <stdexcept>
+#include <string>
+
 namespace Tripulacao_Amaldicoada {
 	namespace Entidades {
 		namespace Personagens {

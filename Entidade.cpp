@@ -2,6 +2,11 @@
 #include <iomanip>
 #include <limits>
 
+#include <sstream>
+#include <iostream>
+#include <stdexcept>
+#include <string>
+
 namespace Tripulacao_Amaldicoada {
     namespace Entidades {
         Entidade::Entidade() :

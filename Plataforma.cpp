@@ -1,6 +1,11 @@
 #include "Plataforma.h"
 #include "Jogador.h"
 
+#include <sstream>
+#include <iostream>
+#include <stdexcept>
+#include <string>
+
 namespace
 {
 	struct TexturaPlataforma

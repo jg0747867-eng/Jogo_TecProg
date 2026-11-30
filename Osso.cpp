@@ -2,6 +2,11 @@
 #include "Jogador.h"
 #include <cmath>
 
+#include <sstream>
+#include <iostream>
+#include <stdexcept>
+#include <string>
+
 #define VELOCIDADE_ESCALAR 18.0f
 #define GRAVIDADE 0.45f
 #define PI 3.14159265f
@@ -16,7 +21,7 @@ namespace
 
         TexturaOsso()
         {
-            carregada = textura.loadFromFile("/home/carlos/testes/Jogo_TecProg/assets/osso.png");
+            carregada = textura.loadFromFile("assets/osso.png");
 
             if (!carregada)
                 std::cout << "Erro ao carregar assets/osso.png" << std::endl;
@@ -56,7 +61,7 @@ namespace Tripulacao_Amaldicoada
 
         void Osso::inicializa()
         {
-            body.setSize(sf::Vector2f(36.0f, 14.0f));
+            body.setSize(sf::Vector2f(50.0f, 30.0f));
             body.setFillColor(sf::Color::White);
             
             TexturaOsso& carregar = obterTexturaOsso();
