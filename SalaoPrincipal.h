@@ -11,22 +11,23 @@ namespace Tripulacao_Amaldicoada {
         class SalaoPrincipal : public Fase
         {
         private:
+
             const int maxEspinhos;
             const int maxEsqueletos;
 
         public:
+
             SalaoPrincipal(int quantidadeJogadores, Entidades::Personagens::Jogador* pJog1,
                 Entidades::Personagens::Jogador* pJog2, bool novaFase = true
             );
-
             ~SalaoPrincipal();
 
             virtual bool jogadorVivo() const;
 
         protected:
+
             virtual void criarInimigos();
             virtual void criarObstaculos();
-
             void criarEspinhos();
             void criarEsqueletos();
             void criarProjeteis(Entidades::Personagens::Esqueleto* pEsqueleto);

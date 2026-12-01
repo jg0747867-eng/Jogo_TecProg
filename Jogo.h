@@ -11,13 +11,12 @@ namespace Tripulacao_Amaldicoada {
 
     class Jogo {
     private:
+
         Gerenciadores::GerenciadorGrafico* pGG;
         Entidades::Personagens::Jogador* pJog1;
         Entidades::Personagens::Jogador* pJog2;
-
         Fases::Mansao* pFase1;
         Fases::SalaoPrincipal* pFase2;
-
         Menu* pMenu;
 
         bool jogando;
@@ -34,6 +33,7 @@ namespace Tripulacao_Amaldicoada {
         void carregarPartida();
 
     public:
+
         Jogo();
         ~Jogo();
 

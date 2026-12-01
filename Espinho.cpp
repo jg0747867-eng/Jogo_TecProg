@@ -1,7 +1,6 @@
 
 #include "Espinho.h"
 #include "Jogador.h"
-
 #include <iostream>
 #include <cstdlib>
 #include <ctime>

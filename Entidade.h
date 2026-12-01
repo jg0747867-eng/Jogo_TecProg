@@ -12,15 +12,15 @@ namespace Tripulacao_Amaldicoada {
         protected:
             int x;
             int y;
-
             int velocidadeY;
             bool noChao;
-
             bool ativo;
             bool quedaLenta;
+
             void salvarEm(const char* nomeArquivo);
 
         public:
+
             Entidade();
             virtual ~Entidade();
             virtual void executar() = 0;
@@ -29,18 +29,13 @@ namespace Tripulacao_Amaldicoada {
             void setPosicao(int x, int y);
             int getX() const;
             int getY() const;
-
             virtual void aplicarGravidade();
             virtual void pular();
-
             void salvarDataBuffer(std::ostringstream& buffer) const override;
             void carregarDataBuffer(std::istringstream& buffer) override;
-
             int getVelocidadeY() const;
             void zerarVelocidadeY();
-
             void setNoChao(bool estado);
-
             void ativar();
             void desativar();
             bool estaAtivo() const;

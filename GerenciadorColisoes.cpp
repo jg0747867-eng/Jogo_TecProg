@@ -6,7 +6,6 @@
 #include "Inimigo.h"
 #include "Teia.h"
 #include "Espinho.h"
-
 #include <iostream>
 
 namespace Tripulacao_Amaldicoada {
@@ -134,7 +133,6 @@ namespace Tripulacao_Amaldicoada {
 						{
 							pInim->receberDano(1);
 							pJogador->operator++(pInim->getNivelMaldade());
-							//pInim->desativar();
 							pJogador->setNoChao(true);	
 							pJogador->pular();
 						}
@@ -388,5 +386,5 @@ namespace Tripulacao_Amaldicoada {
 	}
 }
 
-
-
+//Codigo baseado e adaptado de:
+// https://youtube.com/playlist?list=PLR17O9xbTbIBBoL3lli44N8LdZVvg-_uZ&si=bWkYbvrihA60RYc5

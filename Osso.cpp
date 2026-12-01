@@ -1,7 +1,6 @@
 #include "Osso.h"
 #include "Jogador.h"
 #include <cmath>
-
 #include <sstream>
 #include <iostream>
 #include <stdexcept>

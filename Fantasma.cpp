@@ -1,12 +1,32 @@
 #include "Fantasma.h"
 #include "Jogador.h"
 #include "cmath"
+
 #define VELOCIDADE_INIMIGOFACIL_X 1.0f
 #define VELOCIDADE_INIMIGOFACIL_Y 1.0f
 
-using namespace Tripulacao_Amaldicoada;
-using namespace Entidades;
-using namespace Personagens;
+namespace
+{
+    struct TexturaFantasma
+    {
+        sf::Texture textura;
+        bool carregada;
+
+        TexturaFantasma()
+        {
+            carregada = textura.loadFromFile("assets/fantasma.png");
+
+            if (!carregada)
+                std::cout << "Erro ao carregar assets/fantasma.png" << std::endl;
+        }
+    };
+
+    TexturaFantasma& obterTexturaFantasma()
+    {
+        static TexturaFantasma recurso;
+        return recurso;
+    }
+}
 
 namespace Tripulacao_Amaldicoada {
 	namespace Entidades {
@@ -29,7 +49,18 @@ namespace Tripulacao_Amaldicoada {
                 num_vidas = 1;
                 vel = sf::Vector2f(VELOCIDADE_INIMIGOFACIL_X,  VELOCIDADE_INIMIGOFACIL_Y);
 
-                carregarTextura("assets/fantasma.png");
+                TexturaFantasma& carregar = obterTexturaFantasma();
+
+                if (carregar.carregada)
+                {
+                    body.setTexture(&carregar.textura);
+
+                    body.setTextureRect(sf::IntRect(
+                        0, 0,
+                        carregar.textura.getSize().x,
+                        carregar.textura.getSize().y
+                    ));
+                }
                 nivel_maldade = 1;
             }
 
@@ -61,7 +92,6 @@ namespace Tripulacao_Amaldicoada {
             
             void Fantasma::executar()
             {
-                //aplicarGravidade();
                 mover();
                 aplicarEmpuxo();
 

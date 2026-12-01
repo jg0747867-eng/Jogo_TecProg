@@ -4,6 +4,7 @@
 #include <iostream>
 #include <stdexcept>
 #include <string>
+
 namespace Tripulacao_Amaldicoada {
 
     Gerenciadores::GerenciadorGrafico* Ente::pGG = NULL;
@@ -67,3 +68,6 @@ namespace Tripulacao_Amaldicoada {
         }
     }
 }
+
+// imagens pegas e geradas atraves dos sites:
+// https://chatgpt.com/c/6a32055d-4488-83e9-95c7-6b9d50bb2959

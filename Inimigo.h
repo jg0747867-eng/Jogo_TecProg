@@ -12,13 +12,13 @@ namespace Tripulacao_Amaldicoada {
             class Inimigo : public Personagem
             {
             protected:
+
                 int nivel_maldade;
                 sf::Vector2f vel;
 
-
             public:
-                Inimigo();
 
+                Inimigo();
                 ~Inimigo();
 
                 virtual void salvarDataBuffer(std::ostringstream& buffer) const override;
@@ -29,6 +29,7 @@ namespace Tripulacao_Amaldicoada {
 
                 virtual void executar() = 0;
                 virtual void danificar(Jogador* pJo) = 0;
+
                 bool receberDano(int dano);
             };
         }

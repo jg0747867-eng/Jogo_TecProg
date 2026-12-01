@@ -13,14 +13,16 @@ namespace Tripulacao_Amaldicoada
 		class GerenciadorGrafico
 		{
 			private:
+
 				sf::RenderWindow obj;
 			public:
+
 				GerenciadorGrafico();
 				~GerenciadorGrafico();
 
 				bool janelaAberta() const;
-				void fecharJanela();
 
+				void fecharJanela();
 				void desenharEnte(Ente* pE);
 				void mostrar();
 

@@ -7,5 +7,4 @@ int main()
     jogo.executar();
 
     return 0;
-
 }

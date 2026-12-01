@@ -2,9 +2,7 @@
 #include "SalaoPrincipal.h"
 #include "Espinho.h"
 #include "Osso.h"
-
 #include <iostream>
-
 #include "GerenciadorGrafico.h"
 
 namespace Tripulacao_Amaldicoada {

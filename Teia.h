@@ -14,22 +14,20 @@ namespace Tripulacao_Amaldicoada {
 
 				bool baseDefinida;
 				bool causarDano;
-
 				int baseY;
 				int empuxo;
 
 			public:
+
 				Teia();
 				~Teia();
 
 				void executar();
-
-				void salvar() override {salvarEm("Teia.txt");}
 				bool getCausarDano() const {return causarDano;}
-
 				void obstaculizar(Tripulacao_Amaldicoada::Entidades::Personagens::Jogador* pJogador);
-
 				virtual void aplicarEmpuxo();
+
+				void salvar() override { salvarEm("Teia.txt"); }
 			};
 		}
 	}

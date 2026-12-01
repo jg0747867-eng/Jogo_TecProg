@@ -1,5 +1,4 @@
 #include "Inimigo.h"
-
 #include <sstream>
 #include <iostream>
 #include <stdexcept>

@@ -15,6 +15,7 @@ namespace Tripulacao_Amaldicoada {
 			class Plataforma : public Obstaculo
 			{
 			private:
+
 				int altura;
 				int baseY;
 				int limiteY;
@@ -26,14 +27,15 @@ namespace Tripulacao_Amaldicoada {
 				sf::Clock relogio;
 
 			public:
+
 				Plataforma();
 				Plataforma(int x, int y, int largura, int altura);
 				~Plataforma();
 
 				void executar();
 				void obstaculizar(Tripulacao_Amaldicoada::Entidades::Personagens::Jogador* pJogador);
-
 				virtual void seguraPlat();
+
 				void salvar() override {salvarEm("Plataforma.txt");}
 				void salvarDataBuffer(std::ostringstream& buffer) const override;
 				void carregarDataBuffer(std::istringstream& buffer) override;

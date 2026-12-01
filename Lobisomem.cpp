@@ -1,6 +1,5 @@
 #include "Lobisomem.h"
 #include "Jogador.h"
-
 #include <sstream>
 #include <iostream>
 #include <stdexcept>
@@ -66,9 +65,7 @@ namespace Tripulacao_Amaldicoada
             }
 
             Lobisomem::~Lobisomem()
-            {
-
-            }
+            {}
 
             void Lobisomem::inicializa()
             {

@@ -254,7 +254,7 @@ namespace Tripulacao_Amaldicoada {
 			for (unsigned i = 0; i < linhas.size(); i++)
 			{
 				Entidades::Obstaculos::Plataforma* p =
-					new Entidades::Obstaculos::Plataforma(0, 0, 100, 35);   // o load sobrescreve
+					new Entidades::Obstaculos::Plataforma(0, 0, 100, 35);
 				std::istringstream buffer(linhas[i]);
 				p->carregarDataBuffer(buffer);
 				listaEnts.incluir(p);

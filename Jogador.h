@@ -36,29 +36,22 @@ namespace Tripulacao_Amaldicoada {
 
             public:
                 Jogador(int id);
-
                 ~Jogador();
 
                 int getID() const {return id;}
-
                 int getPontos() const {return pontos;}
+                int getVida() const { return num_vidas; }
 
-                void operator--();
-                
+                void operator--();              
                 void operator++(int nivel_maldade);
-
-                const int getVida() const {return num_vidas;}
-
+                
                 void executar();
                 void mover();
                 void inicializa();
-
                 virtual void salvarDataBuffer(std::ostringstream& buffer) const override;
                 virtual void carregarDataBuffer(std::istringstream& buffer) override;
-                void salvar() override {salvarEm("Jogador.txt");}
-                
+                void salvar() override {salvarEm("Jogador.txt");}         
                 void setLento(bool estado) { lento = estado; }
-
                 bool receberDano(int dano);
                 void aplicarVeneno();
                 void atualizarVeneno();

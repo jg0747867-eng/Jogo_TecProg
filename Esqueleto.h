@@ -17,29 +17,29 @@ namespace Tripulacao_Amaldicoada
             class Esqueleto: public Inimigo
             {
                 private:
+
                     Tripulacao_Amaldicoada::Entidades::Personagens::Jogador* jogador;
                     Osso* pOsso;
                     sf::Clock lancarProjetil;
                     sf::Clock relogioPulo;
                     float intervaloPulo;
+                    bool pulando;
+
                     void inicializa();
                     void pulosAleatorios();                 
-                    bool pulando;
+                   
                 public:
+
                     Esqueleto(Jogador* pJogador, Osso* pO = NULL);
-
                     ~Esqueleto();
-                    bool ehVoador() const {return false;}
 
+                    bool ehVoador() const {return false;}
                     void setOsso(Osso* pO) {pOsso = pO;}
                     void danificar(Jogador* pJogador);
                     void salvar() override {salvarEm("Esqueleto.txt");}
                     void executar();
                     void mover();
                     void pular() override;
-
-
-
             };
         }
     }

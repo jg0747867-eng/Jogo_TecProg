@@ -29,11 +29,6 @@ namespace Tripulacao_Amaldicoada
                     TE* pInfo;
                 
                 public:
-                    /*
-                        Por questões de organização de código, decidi
-                        inicializar os atributos da classe e seus metodos
-                        logo em suas respectivas implementações.
-                    */
                     Elemento(): pProx(NULL), pInfo(NULL){}
                     ~Elemento()
                     {
@@ -62,7 +57,6 @@ namespace Tripulacao_Amaldicoada
                 size_t tamLista;
 
             public:
-                //Construtora e Destrutora também inicializados por organização
                 Lista(): pPrimeiro(NULL), pUltimo(NULL), tamLista(0){}
 
                 ~Lista()
@@ -88,8 +82,6 @@ namespace Tripulacao_Amaldicoada
                 void percorrer();
                 void limpaLista();
         };
-
-        // Implentação dos metodos restantes do template Lista (TL)
 
         template <class TL>
         void Lista<TL>::incluir(TL* pL)
@@ -195,10 +187,10 @@ namespace Tripulacao_Amaldicoada
             }
 
             if (pAtual == NULL)
-                return;                        // não achou
+                return;
 
             if (pAnte == NULL)
-                pPrimeiro = pAtual->getProx(); // era o primeiro
+                pPrimeiro = pAtual->getProx();
             else
                 pAnte->setProx(pAtual->getProx());
 
@@ -224,15 +216,10 @@ namespace Tripulacao_Amaldicoada
                 }
 
                 pAux = pAux->getProx();
-            }
-           /*Elemento<TL>* pAux = NULL;
-
-            while(pPrimeiro != NULL)
-            {
-                pAux = pPrimeiro->getProx();
-            }*/ 
+            } 
         }
     }
 }
 
 #endif
+

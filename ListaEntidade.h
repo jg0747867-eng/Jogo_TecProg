@@ -27,16 +27,14 @@ namespace Tripulacao_Amaldicoada
             
             public:
                 ListaEntidades();
-
                 ~ListaEntidades();
 
                 void incluir(Entidades::Entidade* pE);
                 void apagar(Entidades::Entidade* pE);
                 void apagar(size_t indice);
+
                 size_t getTamanho() const{return LEs.getTamanho();}
-
                 Entidades::Entidade* operator[](int indice) const;
-
 
                 void percorrer();
                 void limpaLista();

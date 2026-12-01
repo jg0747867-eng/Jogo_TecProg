@@ -1,11 +1,10 @@
 #include "GerenciadorGrafico.h"
 #include "Ente.h"
-
 #include "SFML/Graphics.hpp"
 
 namespace Tripulacao_Amaldicoada {
 	namespace Gerenciadores {
-		GerenciadorGrafico::GerenciadorGrafico() : obj(sf::VideoMode(1920, 1080), "Ilha Dos Piratas") 
+		GerenciadorGrafico::GerenciadorGrafico() : obj(sf::VideoMode(1920, 1080), "Tripulação Assombrada") 
 		{
 			obj.setFramerateLimit(60);
 		}
@@ -36,3 +35,5 @@ namespace Tripulacao_Amaldicoada {
 	}
 }
 
+//Codigo baseado e adaptado de:
+// https://youtube.com/playlist?list=PLR17O9xbTbIBBoL3lli44N8LdZVvg-_uZ&si=bWkYbvrihA60RYc5

@@ -17,18 +17,18 @@ namespace Tripulacao_Amaldicoada {
             class Fantasma : public Inimigo
             {
                 private:
+
                     Tripulacao_Amaldicoada::Entidades::Personagens::Jogador* jogador;
                     sf::Clock relogio;
                     short moveAleatorio;
+
                     void inicializa();
                     void movimentoAleatorio();
                 public:
                     Fantasma(Jogador* pJogador);
-
                     ~Fantasma();
 
                     bool ehVoador() const {return true;}
-
 
                     void danificar(Jogador* pJogador);
                     void salvar() override {salvarEm("Fantasma.txt");}

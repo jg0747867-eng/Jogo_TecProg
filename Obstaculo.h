@@ -13,11 +13,12 @@ namespace Tripulacao_Amaldicoada {
             class Obstaculo : public Entidade
             {
             protected:
+
                 bool danoso;
 
             public:
-                Obstaculo();
 
+                Obstaculo();
                 ~Obstaculo();
 
                 bool ehDanoso() const {return danoso;}

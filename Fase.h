@@ -20,20 +20,20 @@ namespace Tripulacao_Amaldicoada {
 			class Fase : public Ente
 			{
 			protected:
+
 				Listas::ListaEntidades listaEnts;
 				Gerenciadores::GerenciadorColisoes* pGC;
 				Entidades::Personagens::Jogador* pJog1;
 				Entidades::Personagens::Jogador* pJog2;
-
 				sf::Texture texturaFundo;
 				sf::Sprite fundo;
 
 				int limiteChao;
-
 				const int maxFantasmas;
 				const int maxPlataformas;
 
 			public:
+
 				Fase(int quantidadeJogadores, Entidades::Personagens::Jogador* pJog1,
 						Entidades::Personagens::Jogador* pJog2);
 				~Fase();
@@ -47,6 +47,7 @@ namespace Tripulacao_Amaldicoada {
 				void carregarJogo(const std::string& caminho);
 
 			protected:
+
 				void criarFantasmas();
 				void criarPlataformas();
 				void criarCenario();
@@ -57,7 +58,6 @@ namespace Tripulacao_Amaldicoada {
 				virtual void criarInimigos() = 0;
 				virtual void criarObstaculos() = 0;
 				int contarInimigosVivos() const;
-
 				int gerarQuantidadeAleatoria(const int maximo) const;
 			};
 		}

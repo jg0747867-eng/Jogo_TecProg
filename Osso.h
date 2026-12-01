@@ -17,6 +17,7 @@ namespace Tripulacao_Amaldicoada
         class Osso: public Entidade
         {
             private:
+
                 float posX;
                 float posY;
                 float velX;
@@ -27,15 +28,16 @@ namespace Tripulacao_Amaldicoada
                 void calcularTrajetoria(float alvoX, float alvoY, float v0);
 
             public:
-                Osso(int dano = 3);
 
+                Osso(int dano = 3);
                 ~Osso();
 
                 void mover();
                 void disparar(float origemX, float origemY, float alvoX, float alvoY);
-                void executar();
-                void salvar() override {salvarEm("Osso.txt");}
+                void executar();        
                 void danificar(Personagens::Jogador* pJogador);
+
+                void salvar() override { salvarEm("Osso.txt"); }
                 virtual void salvarDataBuffer(std::ostringstream& buffer) const override;
                 virtual void carregarDataBuffer(std::istringstream& buffer) override;
         };

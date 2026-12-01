@@ -10,24 +10,21 @@ namespace Tripulacao_Amaldicoada {
             class Espinho : public Obstaculo
             {
             private:
+
                 short int danosidade;
                 bool baseDefinida;
-
                 int empuxo;
                 int baseY;
-
                 float chanceVeneno;
 
             public:
+
                 Espinho();
                 ~Espinho();
 
-                void salvarDataBuffer();
                 void salvar() override {salvarEm("Espinho.txt");}
                 void executar();
-
                 void obstaculizar(Tripulacao_Amaldicoada::Entidades::Personagens::Jogador* pJogador);
-
                 virtual void aplicarEmpuxo();
             };
         }

@@ -13,6 +13,7 @@ namespace Tripulacao_Amaldicoada
             class Lobisomem : public Inimigo
             {
                 private:
+
                     Tripulacao_Amaldicoada::Entidades::Personagens::Jogador* jogador;
                     sf::Clock relogioPatrulha;
                     sf::Clock relogioPulo;
@@ -21,9 +22,10 @@ namespace Tripulacao_Amaldicoada
                     void inicializa();
                     void patrulhar();
                     void pulosAleatorios();
-                public:
-                    Lobisomem(Jogador* pJogador);
 
+                public:
+
+                    Lobisomem(Jogador* pJogador);
                     ~Lobisomem();
 
                     bool ehVoador() const {return false;}

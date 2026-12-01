@@ -1,16 +1,11 @@
 #include "Jogador.h"
 #include "Obstaculo.h"
-
 #include <sstream>
 #include <iostream>
 #include <stdexcept>
 #include <string>
 
 #define TEMPO_INVULNERAVEL 1.5f
-
-using namespace Tripulacao_Amaldicoada;
-using namespace Entidades;
-using namespace Personagens;
 
 namespace Tripulacao_Amaldicoada {
     namespace Entidades {

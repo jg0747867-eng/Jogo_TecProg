@@ -10,15 +10,6 @@
 #include <utility>
 #include "Ente.h"
 
-/*
- * Ressalto novamente meu agradecimento ao influencer do canal,
- * Terminal Root, onde o menu foi inspirado
- * Video:
- * https://youtu.be/h8-Q4eu3Qt4?si=6dOCI3o2VRJbqBUI
- * 
- */
-
-
 namespace Tripulacao_Amaldicoada {
 
         class Menu {
@@ -106,26 +97,17 @@ namespace Tripulacao_Amaldicoada {
                 sf::RenderWindow& janela
             );
 
-            std::string getNomeJogador() const;
-
-            void mostrarResultado(int pontos);
-
-            void desenharResultado(sf::RenderWindow& janela);
-
             void desenhar(sf::RenderWindow& janela);
 
             void setSemSave(bool estado) { semSave = estado;}
             int getFaseSelecionada() const;
             int getQuantidadeJogadores() const;
             void desenharRanking(sf::RenderWindow& janela);
-
             void abrirPausa();
             void abrirMenuPrincipal();
             void desenharPausa(sf::RenderWindow& janela);
-
             void registrarResultado(int pontos);
             void abrirResultado();
-
             void carregarRanking();
             void salvarRanking();
         };

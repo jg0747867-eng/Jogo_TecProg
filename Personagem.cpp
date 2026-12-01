@@ -1,5 +1,4 @@
 #include "Personagem.h"
-
 #include <sstream>
 #include <iostream>
 #include <stdexcept>

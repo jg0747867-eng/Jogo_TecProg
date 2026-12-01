@@ -10,11 +10,12 @@ namespace Tripulacao_Amaldicoada {
             class Personagem : public Entidade
             {
             protected:
+
                 int num_vidas;
 
             public:
-                Personagem();
 
+                Personagem();
                 ~Personagem();
 
                 virtual void salvarDataBuffer(std::ostringstream& buffer) const override;

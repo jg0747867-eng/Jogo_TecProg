@@ -1,7 +1,5 @@
-
 #include <iostream>
 #include <algorithm>
-
 #include "Menu.h"
 #include <string>
 #include <fstream>
@@ -319,7 +317,7 @@ namespace Tripulacao_Amaldicoada {
             {
                 sf::Text aviso("Nenhum jogo salvo encontrado!", fonte, 24);
                 aviso.setFillColor(sf::Color::Red);
-                aviso.setPosition(janela.getSize().x / 2.f - 170.f, janela.getSize().y / 2.f + 190.f);                    janela.draw(aviso);
+                aviso.setPosition(janela.getSize().x / 2.f - 170.f, janela.getSize().y / 2.f + 190.f);    janela.draw(aviso);
             }
         }
 
@@ -603,3 +601,7 @@ namespace Tripulacao_Amaldicoada {
            telaAtual = TELA_RESULTADO;
        }
 }
+
+// Código adaptado de:
+// https://github.com/terroo/menu-sfml
+// Modificado para atender os requisitos do trabalho e nossas especificações

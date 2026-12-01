@@ -1,6 +1,5 @@
 #include "Teia.h"
 #include "Jogador.h"
-
 #include <cstdlib>
 
 namespace

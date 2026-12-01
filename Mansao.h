@@ -8,9 +8,12 @@ namespace Tripulacao_Amaldicoada {
 		class Mansao : public Fase
 		{
 		private:
+
 			const int maxInimMedio;
 			const int maxObsMedio;
+
 		public:
+
 			Mansao(int quantidadeJogadores, Entidades::Personagens::Jogador* pJog1,
 					Entidades::Personagens::Jogador* pJog2, bool novaFase = true);
 			~Mansao();
@@ -18,14 +21,12 @@ namespace Tripulacao_Amaldicoada {
 			virtual bool jogadorVivo() const;
 
 		protected:
+
 			virtual void criarInimigos();
 			virtual void criarObstaculos();
-
 			void criarInimMedio();
 			void criarObsMedio();
-
 			void carregaFundo(const std::string& caminho);
-
 		};
 	}
 }

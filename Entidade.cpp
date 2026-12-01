@@ -1,7 +1,6 @@
 #include "Entidade.h"
 #include <iomanip>
 #include <limits>
-
 #include <sstream>
 #include <iostream>
 #include <stdexcept>
@@ -75,7 +74,7 @@ namespace Tripulacao_Amaldicoada {
 
         void Entidade::salvarDataBuffer(std::ostringstream& buffer) const
         {
-            Ente::salvarDataBuffer(buffer);          // sobe a cadeia
+            Ente::salvarDataBuffer(buffer);
             buffer << x << ' ' << y << ' ' << velocidadeY << ' '
                 << noChao << ' ' << quedaLenta << ' ' << ativo << ' ';
         }
@@ -85,7 +84,7 @@ namespace Tripulacao_Amaldicoada {
             Ente::carregarDataBuffer(buffer);
             int novoX, novoY;
             buffer >> novoX >> novoY >> velocidadeY >> noChao >> quedaLenta >> ativo;
-            setPosicao(novoX, novoY);                // atualiza o body também!
+            setPosicao(novoX, novoY);
         }
 
         void Entidade::pular()
