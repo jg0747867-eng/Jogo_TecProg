@@ -2,4 +2,4 @@ Pirata 68
 Pirata 45
 joao 36
 Pirata 32
-j 10
+Pirata 12

@@ -38,7 +38,6 @@ namespace Tripulacao_Amaldicoada {
                 Jogador(int id);
                 ~Jogador();
 
-                int getID() const {return id;}
                 int getPontos() const {return pontos;}
                 int getVida() const { return num_vidas; }
 
