@@ -32,6 +32,8 @@ namespace Tripulacao_Amaldicoada {
 
                     void danificar(Jogador* pJogador);
                     void salvar() override {salvarEm("Fantasma.txt");}
+                    void salvarDataBuffer(std::ostringstream& buffer) const override;
+                    void carregarDataBuffer(std::istringstream& buffer) override;
                     void executar();
                     void mover();
                     void persegueJogador(sf::Vector2f posJogador, sf::Vector2f posInimigo);

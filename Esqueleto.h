@@ -37,6 +37,8 @@ namespace Tripulacao_Amaldicoada
                     void setOsso(Osso* pO) {pOsso = pO;}
                     void danificar(Jogador* pJogador);
                     void salvar() override {salvarEm("Esqueleto.txt");}
+                    void salvarDataBuffer(std::ostringstream& buffer) const override;
+                    void carregarDataBuffer(std::istringstream& buffer) override;                    
                     void executar();
                     void mover();
                     void pular() override;

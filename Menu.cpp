@@ -85,7 +85,7 @@ namespace Tripulacao_Amaldicoada {
 
             if (telaAtual == MENU_PRINCIPAL) {
 
-                titulo.setString("Ilha dos Piratas");
+                titulo.setString("Tripulacao Amaldicoada");
 
                 adicionarBotao(
                     "NOVO JOGO",
@@ -602,6 +602,6 @@ namespace Tripulacao_Amaldicoada {
        }
 }
 
-// Código adaptado de:
+// Cï¿½digo adaptado de:
 // https://github.com/terroo/menu-sfml
-// Modificado para atender os requisitos do trabalho e nossas especificações
+// Modificado para atender os requisitos do trabalho e nossas especificaï¿½ï¿½es

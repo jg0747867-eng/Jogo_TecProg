@@ -1,7 +1,8 @@
 #include "Fantasma.h"
 #include "Jogador.h"
 #include "cmath"
-
+#include <sstream>
+#include <stdexcept>
 #define VELOCIDADE_INIMIGOFACIL_X 1.0f
 #define VELOCIDADE_INIMIGOFACIL_Y 1.0f
 
@@ -151,6 +152,19 @@ namespace Tripulacao_Amaldicoada {
                     pJogador->receberDano(nivel_maldade * 1);
                 }
             }
+
+            void Fantasma::salvarDataBuffer(std::ostringstream& buffer) const
+            {
+                Inimigo::salvarDataBuffer(buffer);
+                buffer << moveAleatorio << ' ';
+            }
+
+            void Fantasma::carregarDataBuffer(std::istringstream& buffer)
+            {
+                Inimigo::carregarDataBuffer(buffer);
+                buffer >> moveAleatorio;
+            }
+    
             void Fantasma::aplicarEmpuxo()
             {
                 

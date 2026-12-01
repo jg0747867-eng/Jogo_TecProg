@@ -1,7 +1,8 @@
 #include "Esqueleto.h"
 #include "Jogador.h"
 #include "Osso.h"
-
+#include <sstream>
+#include <stdexcept>
 #define VELOCIDADE_ESQUELETO_X 2.0f
 #define INTERVALO_TIRO 2.0f
 
@@ -113,6 +114,19 @@ namespace Tripulacao_Amaldicoada
                 danificar(jogador);
                 aplicarGravidade();
             }
+
+            void Esqueleto::salvarDataBuffer(std::ostringstream& buffer) const
+            {
+                Inimigo::salvarDataBuffer(buffer);
+                buffer << intervaloPulo << ' ' << pulando << ' ';
+            }
+
+            void Esqueleto::carregarDataBuffer(std::istringstream& buffer)
+            {
+                Inimigo::carregarDataBuffer(buffer);
+                buffer >> intervaloPulo >> pulando;
+            }
+            
 
             void Esqueleto::danificar(Jogador* pJogador)
             {

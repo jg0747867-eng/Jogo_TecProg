@@ -4,7 +4,7 @@
 
 namespace Tripulacao_Amaldicoada {
 	namespace Gerenciadores {
-		GerenciadorGrafico::GerenciadorGrafico() : obj(sf::VideoMode(1920, 1080), "Tripulação Assombrada") 
+		GerenciadorGrafico::GerenciadorGrafico() : obj(sf::VideoMode(1920, 1080), "Tripulacao Amaldicoada") 
 		{
 			obj.setFramerateLimit(60);
 		}
