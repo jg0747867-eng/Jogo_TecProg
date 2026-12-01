@@ -1,3 +1,12 @@
+/* Para a física e matemática que seguem foram utilizados como referências de ensino superior:
+
+   1. Decomposição Vetorial e Arcotangente:   Geometria Analítica, Alfredo Steinbruch, Primeira edição
+   2. Lançamento Oblíquo e Trajetória:       Fundamentos de Física, Halliday, Resnick, Walker, Décima Edição, Volume 1 [Mecânica]
+   3. Integração Numérica e Vetor Tangente: Cálculo, James Stewart, Oitava Edição, Volume 1
+
+*/
+
+
 #include "Osso.h"
 #include "Jogador.h"
 #include <cmath>
